@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Branding and scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y desktop-file-utils
+
+      - name: Desktop files are valid
+        run: desktop-file-validate branding/*.desktop
+
+      - name: Scripts parse
+        run: bash -n scripts/*.sh aur/*.sh
+
+      - name: The branding applies to the upstream checkout
+        run: |
+          scripts/apply-branding.sh
+          grep -qx 'Name=Axion Drive for Linux' upstream/packaging/io.narl.proton-drive-linux.desktop
+
+      - name: upstream/ is on a release tag
+        run: |
+          version="$(sed -n 's/^version = "\([^"]*\)"/\1/p' upstream/Cargo.toml | head -n1)"
+          git -C upstream fetch -q --depth=1 origin "refs/tags/v$version:refs/tags/v$version" || {
+            echo "::warning::upstream/ is at $version, which has no tag yet"
+            exit 0
+          }
+          test "$(git -C upstream rev-parse HEAD)" = "$(git -C upstream rev-parse "v$version^{commit}")" ||
+            echo "::warning::upstream/ is not at v$version"

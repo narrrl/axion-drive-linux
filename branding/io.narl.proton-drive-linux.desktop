@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Axion Drive for Linux
+GenericName=Cloud Drive
+GenericName[de]=Cloud-Speicher
+GenericName[en_GB]=Cloud Drive
+GenericName[es]=Almacenamiento en la nube
+GenericName[fr]=Stockage en ligne
+GenericName[it]=Archiviazione cloud
+GenericName[nl]=Cloudopslag
+GenericName[pl]=Dysk w chmurze
+GenericName[pt_BR]=Armazenamento em nuvem
+Comment=Files-on-demand drive for self-hosted Axion servers
+Exec=pdfs-app
+Icon=io.narl.proton-drive-linux
+Terminal=false
+Categories=Network;FileTransfer;GTK;
+Keywords=axion;drive;cloud;sync;storage;files;backup;self-hosted;
+StartupNotify=true
+SingleMainWindow=true

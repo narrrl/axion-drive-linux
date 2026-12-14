@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Axion Drive for Linux (Tray)
+GenericName=Cloud Drive Tray
+GenericName[de]=Cloud-Speicher im Infobereich
+GenericName[en_GB]=Cloud Drive Tray
+GenericName[es]=Bandeja de almacenamiento en la nube
+GenericName[fr]=Zone de notification du stockage en ligne
+GenericName[it]=Area di notifica archiviazione cloud
+GenericName[nl]=Cloudopslag in systeemvak
+GenericName[pl]=Dysk w chmurze w zasobniku
+GenericName[pt_BR]=Bandeja de armazenamento em nuvem
+Comment=Axion Drive status and quick actions
+Exec=pdfs-tray
+Icon=io.narl.proton-drive-linux
+Terminal=false
+Categories=Network;FileTransfer;GTK;
+NoDisplay=true
+Keywords=axion;drive;cloud;sync;storage;files;backup;self-hosted;
