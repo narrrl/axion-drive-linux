@@ -33,6 +33,7 @@ releases it:
 | `upstream/` | proton-drive-linux as a git submodule, checked out at the release it packs |
 | `branding/` | The launcher entries and icon, copied over upstream's by `scripts/apply-branding.sh` |
 | `aur/` | The `axion-drive-linux-bin` AUR recipe and the scripts that update and publish it |
+| `.github/workflows/follow-upstream.yml` | Releases each new proton-drive-linux release from here, every day |
 | `.github/workflows/release.yml` | Builds with `--features pdfs-cli/axion,pdfs-gui/axion`, packages, releases and publishes to the AUR |
 
 Bugs in the client itself go to
@@ -50,6 +51,10 @@ cargo build --release --locked --features pdfs-cli/axion,pdfs-gui/axion
 ## Releasing
 
 Each release packs the proton-drive-linux release with the same version.
+
+This happens by itself: `.github/workflows/follow-upstream.yml` looks for a new proton-drive-linux release
+every day, moves `upstream/` to it, tags it here and starts the release workflow. Start it by hand
+to release at once. To release without it:
 
 1. Wait for proton-drive-linux's `vX.Y.Z` release.
 2. Move the submodule to it and commit:
